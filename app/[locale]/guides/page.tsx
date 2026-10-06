@@ -1,12 +1,13 @@
-"use client";
-
 import Heading from "@/components/animate-ui/primitives/texts/heading";
-import { useTranslations } from "next-intl";
 import { GuideCard } from "@/components/guides/GuideCard";
-import { guides } from "@/lib/guides";
+import { getAllGuidesMeta } from "@/lib/guides/content";
+import { getTranslations } from "next-intl/server";
 
-export default function GuidesPage() {
-    const t = useTranslations("Guides");
+export default async function GuidesPage({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "Guides" });
+    const guides = getAllGuidesMeta(locale);
+    const categories = [...new Set(guides.map((guide) => guide.category))];
 
     return (
         <div className="container mx-auto mt-42 md:mt-36 lg:mt-32 flex flex-col items-center gap-16">
@@ -16,8 +17,7 @@ export default function GuidesPage() {
                     {t("hero.subText")}
                 </p>
             </div>
-            {/* Filter out all unique categories and turn them into sections */}
-            {[... new Set(guides.map((guide) => guide.category))].map((category) => (
+            {categories.map((category) => (
                 <section id={category} key={category} className="flex flex-col items-center gap-10 w-full">
                     <h2 className="text-xl sm:text-2xl md:text-2xl lg:text-4xl font-black uppercase">
                         {t(`${category}.title`)}
@@ -25,13 +25,13 @@ export default function GuidesPage() {
                     <div className="flex flex-wrap justify-center gap-3 w-full text-center">
                         {guides
                             .filter((guide) => guide.category === category)
-                            .map((guide) => ( 
+                            .map((guide) => (
                                 <div
-                                    key={guide.titleKey}
+                                    key={guide.id}
                                     className="w-full sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)]"
                                 >
                                     {/* Calculate the width for each tutorial card as if it were in a grid */}
-                                    <GuideCard content={guide} />
+                                    <GuideCard id={guide.id} title={guide.title} description={guide.description} />
                                 </div>
                             ))}
                     </div>

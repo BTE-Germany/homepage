@@ -25,11 +25,11 @@ export default function Navbar() {
     const routes: NavRoute[] = [
         { path: "/guides", name: t("join"), icon: IconCompass },
         { path: "https://map.bte-germany.de", name: t("map"), icon: IconMap2 },
-        { path: "/history", name: t("history"), icon: IconHistory },
         { path: "https://shop.bte-germany.de", name: t("shop"), icon: IconShoppingBag }
     ];
     const aboutRoutes: NavRoute[] = [
         { path: "/contact", name: t("contact"), icon: IconMail },
+        { path: "/history", name: t("history"), icon: IconHistory },
         { path: "https://bte-germany.org/", name: t("association"), icon: IconCircles  },
     ];
 

@@ -13,14 +13,14 @@ export function GuideImageCard({
     className?: string;
 }) {
     return (
-        <div className={cn("overflow-hidden rounded-lg border border-border/60 bg-background/70", className)}>
-            <div className="relative aspect-video w-full overflow-hidden">
+        <div className={cn("inline-flex max-w-lg max-h-96 flex-col overflow-hidden rounded-lg border border-border/60 bg-background/70", className)}>
+            <div className="overflow-hidden">
                 <Image
                     src={src}
                     alt={alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
+                    width={1920}
+                    height={1080}
+                    style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }}
                 />
             </div>
             {caption ? (

@@ -1,15 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useRef, useCallback, useEffect } from "react";
-import { Guide } from "@/lib/guides";
-import { useTranslations } from "next-intl";
 import TransitionLink from "../common/TransitionLink";
 
-export function GuideCard({ content }: { content: Guide; }) {
-    const t = useTranslations("Guides");
-    const translatedTitle = t(content.titleKey);
-    const translatedDescription = t(content.descriptionKey);
-
+export function GuideCard({ id, title, description }: { id: string; title: string; description: string; }) {
     // How far the card appears from the viewer in 3D space.
     const CARD_PERSPECTIVE = 1200;
     // Maximum degrees of rotation on each axis.
@@ -81,7 +75,7 @@ export function GuideCard({ content }: { content: Guide; }) {
     return (
         <div className={`[perspective:${CARD_PERSPECTIVE}px]`}>
             <TransitionLink
-                route={`/guides/${content.id}`}
+                route={`/guides/${id}`}
             >
                 <div
                     ref={cardRef}
@@ -91,13 +85,13 @@ export function GuideCard({ content }: { content: Guide; }) {
                     onMouseLeave={resetTransform}
                 >
                     <Image src={`/community.png`}
-                        alt={translatedTitle}
+                        alt={title}
                         width={400}
                         height={225}
                         className="rounded-t-lg w-full object-cover" />
                     <div className="flex flex-col gap-2 p-4">
-                        <h3 className="text-lg font-bold">{translatedTitle}</h3>
-                        <p>{translatedDescription}</p>
+                        <h3 className="text-lg font-bold">{title}</h3>
+                        <p>{description}</p>
                     </div>
                 </div>
             </TransitionLink>

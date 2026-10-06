@@ -112,86 +112,10 @@
         "building": {
             "title": "Building tips"
         },
-        "visitTheServer": {
-            "title": "Visit the server",
-            "description": "Learn how to join our server and become part of our community.",
-            "steps": {
-                "getStarted": "Get started",
-                "meetTheCommunity": "Meet the community"
-            },
-            "content": {
-                "requirements1": "If you want to see what our community has already built, you're in the right place. Our server is publicly accessible and can be visited at any time. To join the server you need: <h>Requirements</h>",
-                "requirements2": "Minecraft in the <b>Java Edition</b>",
-                "requirements3": "A game profile on any <i>1.20.x</i> version (We recommend <u>1.21.10</u>)",
-                "openInvite": "Open the invite link and join the community hub to get access to the latest updates.",
-                "sayHello": "Say hello in the welcome channel so the team can point you to the right place.",
-                "browseChannels": "Browse the different channels to find <b>projects</b>, <i>events</i>, and <u>community support</u>."
-            }
-        },
-        "becomeABuilder": {
-            "title": "Become a builder",
-            "description": "Discover how to contribute to our projects as a builder.",
-            "steps": {
-                "findYourFirstProject": "Find your first project",
-                "startContributing": "Start contributing"
-            },
-            "content": {
-                "chooseProject": "Choose a project that matches your <i>interests</i> and current <b>skill level</b>.",
-                "reachOut": "Reach out in the builders channel and share your ideas with the team.",
-                "buildSmallContribution": "Build a small contribution first so you can learn the <a route=\"/guides/visit-the-server\">workflow</a> safely."
-            }
-        },
-        "joinOurTeam": {
-            "title": "Join our team",
-            "description": "Find out how to join our team and collaborate on exciting projects.",
-            "steps": {
-                "learnAboutTheTeam": "Learn about the team",
-                "applyAndStayEngaged": "Apply and stay engaged"
-            },
-            "content": {
-                "readAboutRoles": "Read about current roles and learn how different teams collaborate.",
-                "shareBackground": "Share your background and explain the type of work you want to contribute.",
-                "keepShowingUp": "Keep showing up, ask questions, and build trust with the community over time."
-            }
-        },
-        "buildAPlot": {
-            "title": "Build a plot",
-            "description": "Step-by-step guide on how to build your own plot.",
-            "steps": {
-                "planYourBuild": "Plan your build",
-                "buildStepByStep": "Build it step by step"
-            },
-            "content": {
-                "sketchPlot": "Sketch the plot and decide where key features should sit before you start building.",
-                "collectBlocks": "Collect the blocks, textures, and references you need to keep the build consistent.",
-                "finishGroundwork": "Finish the groundwork first and then add the details once the main structure is complete."
-            }
-        },
-        "measuringCoordinates": {
-            "title": "Measuring coordinates",
-            "description": "Learn how to use tpll for your building projects.",
-            "steps": {
-                "understandTheGrid": "Understand the grid",
-                "measureAccurately": "Measure accurately"
-            },
-            "content": {
-                "familiarizeWithCoordinateSystems": "Familiarize yourself with coordinate systems so the measurements stay predictable.",
-                "useReferencePoints": "Use reliable reference points to keep your build aligned and accurate.",
-                "doubleCheckDimensions": "Double-check the dimensions before locking in the final layout."
-            }
-        },
-        "measuringBuildingHeights": {
-            "title": "Measuring building heights",
-            "description": "Tips and techniques for accurately measuring building heights.",
-            "steps": {
-                "pickYourReference": "Pick your reference",
-                "checkYourMeasurements": "Check your measurements"
-            },
-            "content": {
-                "startFromStablePoint": "Start from a stable point that clearly represents the building base.",
-                "takeMeasurementsInSmallIncrements": "Take your measurements in small increments to avoid compounding errors.",
-                "checkAgainstOriginalPlan": "Check your measurements against the original plan and adjust where needed."
-            }
+        "progress": {
+            "label": "Progress",
+            "next": "Next",
+            "previous": "Previous"
         }
     },
     "Contact": {

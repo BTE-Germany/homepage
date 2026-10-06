@@ -1,3 +1,5 @@
+"use client";
+
 import { useTransitionRouter } from "next-view-transitions";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
