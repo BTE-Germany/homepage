@@ -6,6 +6,7 @@ import "./globals.css";
 import Navbar from "@/components/common/Navbar";
 import { NextIntlClientProvider } from "next-intl";
 import Footer from "@/components/common/Footer";
+import BackToTop from "@/components/common/BackToTop";
 import Script from "next/script";
 import CookieNotice from "@/components/common/CookieNotice";
 import { ViewTransitions } from "next-view-transitions";
@@ -41,6 +42,7 @@ export default function RootLayout({
                         <div className="flex-1 h-full">
                             <Navbar />
                             {children}
+                            <BackToTop />
                         </div>
                         <Footer />
                     </NextIntlClientProvider>

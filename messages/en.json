@@ -1,4 +1,7 @@
 {
+    "Common": {
+        "backToTop": "Back to top"
+    },
     "Navbar": {
         "language": "Language",
         "join": "Guides",
@@ -7,7 +10,20 @@
         "about": "About us",
         "contact": "Contact",
         "association": "Association",
-        "shop": "Shop"
+        "shop": "Shop",
+        "team": "Our team"
+    },
+    "Team": {
+        "title": "Our team",
+        "subText": "The people behind BTE Germany",
+        "categories": {
+            "manager": "Manager",
+            "moderator": "Moderator",
+            "dev": "Dev",
+            "support": "Support",
+            "plot": "Plot",
+            "socialMedia": "Social Media"
+        }
     },
     "Home": {
         "hero": {

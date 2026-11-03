@@ -12,7 +12,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
     return (
         <div className="container mx-auto mt-42 md:mt-36 lg:mt-32 flex flex-col items-center gap-16">
             <div className="flex flex-col items-center gap-6">
-                <Heading>{t("hero.title")}</Heading>
+                <Heading inline>{t("hero.title")}</Heading>
                 <p>
                     {t("hero.subText")}
                 </p>

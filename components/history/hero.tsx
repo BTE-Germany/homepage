@@ -8,7 +8,7 @@ function Hero() {
     return (
         <section className="mb-16 lg:mb-32">
             <div className="*:flex *:flex-wrap *:justify-center *:gap-2 lg:*:gap-4">
-                <Heading>{t("hero.title")}</Heading>
+                <Heading inline>{t("hero.title")}</Heading>
             </div>
 
             <motion.p

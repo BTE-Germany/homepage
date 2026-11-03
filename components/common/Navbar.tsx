@@ -30,6 +30,7 @@ export default function Navbar() {
     const aboutRoutes: NavRoute[] = [
         { path: "/contact", name: t("contact"), icon: IconMail },
         { path: "/history", name: t("history"), icon: IconHistory },
+        { path: "/team", name: t("team"), icon: IconUsers },
         { path: "https://bte-germany.org/", name: t("association"), icon: IconCircles  },
     ];
 
