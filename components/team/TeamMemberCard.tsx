@@ -69,8 +69,8 @@ export function TeamMemberCard({ name, avatar, color, index = 0 }: { name: strin
         >
             <div
                 ref={cardRef}
-                className="group flex flex-col items-center gap-3 rounded-xl border-2 p-4 bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-out will-change-transform [backface-visibility:hidden]"
-                style={{ borderColor: `${color}99`, transform: CARD_INITIAL_TRANSFORM }}
+                className="group flex flex-col items-center gap-3 rounded-xl border-2 p-4 bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-out will-change-transform backface-hidden"
+                //style={{ borderColor: `${color}99`, transform: CARD_INITIAL_TRANSFORM }}
             >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -79,7 +79,7 @@ export function TeamMemberCard({ name, avatar, color, index = 0 }: { name: strin
                     width={96}
                     height={96}
                     className="h-24 w-24 rounded-full transition-all duration-300 group-hover:scale-105"
-                    //style={{ boxShadow: `0 0 0 3px var(--background), 0 0 0 5px ${color}99, 0 0 18px ${color}55` }}
+                    style={{ boxShadow: `0 0 0 3px var(--background), 0 0 0 5px ${color}99, 0 0 18px ${color}55` }}
                 />
                 <span className="font-semibold text-center break-all">{name}</span>
             </div>
