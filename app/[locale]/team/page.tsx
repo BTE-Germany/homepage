@@ -1,10 +1,22 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Heading from "@/components/animate-ui/primitives/texts/heading";
-import { getTeam, TEAM_CATEGORIES } from "@/lib/team";
-import { TeamMemberCard } from "@/components/team/TeamMemberCard";
+import { pageMetadata } from "@/lib/seo";
+import Page from "@/components/common/Page";
+import PageHeader from "@/components/common/PageHeader";
+import { ButtonLink } from "@/components/brand/Button";
+import Reveal from "@/components/brand/Reveal";
+import { ArrowRight } from "@/components/brand/icons";
 import { SectionChip } from "@/components/team/SectionChip";
+import { TeamMemberCard } from "@/components/team/TeamMemberCard";
+import { getTeam, TEAM_CATEGORIES } from "@/lib/team";
 
 export const revalidate = 3600;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "Meta.team" });
+    return pageMetadata({ locale, path: "/team", title: t("title"), description: t("description") });
+}
 
 export default async function TeamPage() {
     const t = await getTranslations("Team");
@@ -12,46 +24,47 @@ export default async function TeamPage() {
     const visible = TEAM_CATEGORIES.filter(({ key }) => team[key].length > 0);
 
     return (
-        <div className="container mx-auto mt-42 md:mt-36 lg:mt-32 flex flex-col items-center gap-12 pb-16">
-            <div className="flex flex-col items-center gap-6">
-                <Heading inline>{t("title")}</Heading>
-                <p>{t("subText")}</p>
-            </div>
-            <nav className="flex flex-wrap justify-center gap-2">
+        <Page>
+            <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("subText")}>
+                <Reveal on="load" type="stagger" delay={0.35} className="mt-12 flex flex-wrap gap-4">
+                    {visible.map(({ key }) => (
+                        <SectionChip key={key} id={key} label={t(`categories.${key}`)} color={colors[key]} count={team[key].length} />
+                    ))}
+                </Reveal>
+            </PageHeader>
+
+            <div className="container-bte flex flex-col gap-24">
                 {visible.map(({ key }) => (
-                    <SectionChip key={key} id={key} label={t(`categories.${key}`)} color={colors[key]} />
-                ))}
-            </nav>
-            {visible.map(({ key }) => {
-                const color = colors[key];
-                return (
-                    <section key={key} id={key} className="relative w-full flex flex-col gap-6 scroll-mt-32">
-                        <div
-                            aria-hidden
-                            className="pointer-events-none absolute -inset-x-8 -top-6 h-32 -z-10 opacity-20 blur-2xl"
-                            style={{ background: `radial-gradient(ellipse at top left, ${color}, transparent 55%)` }}
-                        />
-                        <div className="flex items-center gap-3">
-                            <span className="h-8 w-1.5 rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 12px ${color}` }} />
-                            <h2 className="text-2xl font-bold uppercase" style={{ color }}>
+                    <section key={key} id={key} aria-labelledby={`${key}-title`} className="scroll-mt-28">
+                        <div className="flex items-end justify-between gap-6 border-b-[3px] border-kohle pb-4">
+                            <h2 id={`${key}-title`} className="display flex items-center gap-4 text-[clamp(1.75rem,3vw,2.5rem)]">
+                                <span aria-hidden className="size-4" style={{ background: colors[key] }} />
                                 {t(`categories.${key}`)}
                             </h2>
-                            <span
-                                className="rounded-full px-2.5 py-0.5 text-xs font-bold"
-                                style={{ backgroundColor: `${color}26`, color }}
-                            >
-                                {team[key].length}
-                            </span>
-                            <span className="h-px flex-1" style={{ background: `linear-gradient(to right, ${color}80, transparent)` }} />
+                            <span className="label text-xs text-stein">{t("members", { count: team[key].length })}</span>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                            {team[key].map((m, i) => (
-                                <TeamMemberCard key={m.id} name={m.name} avatar={m.avatar} color={color} index={i} />
+                        <Reveal as="ul" type="stagger" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                            {team[key].map((m) => (
+                                <li key={m.id}>
+                                    <TeamMemberCard name={m.name} avatar={m.avatar} color={colors[key]} />
+                                </li>
                             ))}
-                        </div>
+                        </Reveal>
                     </section>
-                );
-            })}
-        </div>
+                ))}
+
+                <Reveal className="frame grid gap-6 bg-gold p-8 sm:p-12 lg:grid-cols-12 lg:items-center">
+                    <div className="lg:col-span-8">
+                        <h2 className="display text-[clamp(2rem,4vw,3.25rem)]">{t("joinTitle")}</h2>
+                        <p className="mt-4 max-w-xl text-lg">{t("joinText")}</p>
+                    </div>
+                    <div className="lg:col-span-4 lg:justify-self-end">
+                        <ButtonLink href="/guides/join-our-team" variant="sand" iconRight={ArrowRight}>
+                            {t("joinCta")}
+                        </ButtonLink>
+                    </div>
+                </Reveal>
+            </div>
+        </Page>
     );
 }

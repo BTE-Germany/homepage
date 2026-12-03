@@ -1,63 +1,98 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "motion/react";
-import Heading from "@/components/animate-ui/primitives/texts/heading";
+import { useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { scrollToTarget } from "@/components/common/SmoothScroll";
+import { cn } from "@/lib/utils";
 
 export type GuideContentStep = {
     title: string;
     content: ReactNode;
 };
 
-export function GuideContent({ guideTitle, steps }: { guideTitle: string; steps: GuideContentStep[]; }) {
+/** Steps of a guide with a sticky table of contents that follows along, and a reading progress bar. */
+export function GuideContent({ steps }: { steps: GuideContentStep[] }) {
     const t = useTranslations("Guides");
-    const contentRef = useRef<HTMLDivElement>(null);
-    const [progress, setProgress] = useState(0);
+    const root = useRef<HTMLDivElement>(null);
+    const bar = useRef<HTMLDivElement>(null);
+    const [active, setActive] = useState(0);
 
-    // 0% once the content's top reaches the viewport top, 100% once its bottom reaches the viewport bottom.
-    const { scrollYProgress } = useScroll({ target: contentRef, offset: ["start start", "end end"] });
-    useMotionValueEvent(scrollYProgress, "change", (value) => {
-        setProgress(Math.round(Math.min(Math.max(value, 0), 1) * 100));
-    });
+    useGSAP(
+        () => {
+            gsap.fromTo(
+                bar.current,
+                { scaleX: 0 },
+                { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 30%", end: "bottom 70%", scrub: true } },
+            );
+            gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el, i) =>
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 45%",
+                    end: "bottom 45%",
+                    onToggle: (self) => self.isActive && setActive(i),
+                }),
+            );
+        },
+        { scope: root },
+    );
 
     return (
-        <main className="min-w-0 flex-1">
-            <div ref={contentRef} className="relative">
-                <Heading size="half" inline>
-                    {guideTitle}
-                </Heading>
+        <div ref={root} className="container-bte grid gap-12 pb-12 lg:grid-cols-12 lg:gap-10">
+            <div className="nav-follow fixed inset-x-0 top-[calc(var(--nav-h)+3px)] z-40 h-1 origin-left bg-gold" ref={bar} aria-hidden />
 
-                <div className="mt-8 flex flex-col gap-12">
-                    {steps.map((step, index) => (
-                        <section key={index} id={`step-${index + 1}`} className="scroll-mt-28">
-                            <h2 className="mb-6 flex items-center gap-3">
-                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary bg-background text-sm font-semibold text-primary-foreground">
-                                    {index + 1}
-                                </span>
-                                <span className="text-xl font-bold md:text-2xl">{step.title}</span>
-                            </h2>
-
-                            <div className="prose prose-invert flex max-w-none flex-col gap-3 prose-headings:text-foreground prose-a:text-primary prose-p:my-0 prose-ul:my-0 prose-ol:my-0 prose-li:my-0.5 [&_li>ul]:my-1 [&_li>ol]:my-1 [&>iframe]:mx-auto [&>iframe]:aspect-video [&>iframe]:h-auto [&>iframe]:w-full [&>iframe]:max-w-xl [&>iframe]:rounded-lg">
-                                {step.content}
-                            </div>
-                        </section>
-                    ))}
-                </div>
-            </div>
-
-            <div className="sticky bottom-0 z-20 mt-8 border-t border-border/70 bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/70">
-                <div className="flex items-center justify-between gap-4 py-4">
-                    <p className="text-sm font-medium">{t("progress.label")}</p>
-                    <div className="flex flex-1 items-center gap-3">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-                            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} />
-                        </div>
-                        <span className="w-10 text-right text-sm text-muted-foreground">{progress}%</span>
+            <aside className="lg:col-span-3">
+                <nav aria-label={t("onThisPage")} className="lg:sticky lg:top-[calc(var(--nav-h)+2.5rem)]">
+                    <p className="label text-xs text-stein">{t("onThisPage")}</p>
+                    <ol className="mt-4 flex flex-col border-l-[3px] border-kohle/15">
+                        {steps.map((step, i) => (
+                            <li key={i}>
+                                <a
+                                    href={`#step-${i + 1}`}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        scrollToTarget(`#step-${i + 1}`);
+                                        history.replaceState(null, "", `#step-${i + 1}`);
+                                    }}
+                                    aria-current={active === i ? "step" : undefined}
+                                    className={cn(
+                                        "-ml-[3px] flex gap-3 border-l-[3px] py-2 pl-4 text-[0.9375rem] transition-colors duration-200",
+                                        active === i ? "border-gold font-semibold text-kohle" : "border-transparent text-stein hover:text-kohle",
+                                    )}
+                                >
+                                    <span className="label pt-0.5 text-xs">{String(i + 1).padStart(2, "0")}</span>
+                                    {step.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                    <p className="label mt-6 text-xs text-stein">{t("progress.label")}</p>
+                    <div className="mt-2 flex gap-1" aria-hidden>
+                        {steps.map((_, i) => (
+                            <span key={i} className={cn("h-2 flex-1 transition-colors duration-300", i <= active ? "bg-gras" : "bg-sand-2")} />
+                        ))}
                     </div>
-                </div>
+                </nav>
+            </aside>
+
+            <div data-steps className="flex min-w-0 flex-col gap-16 lg:col-span-8 lg:col-start-5">
+                {steps.map((step, i) => (
+                    <section key={i} id={`step-${i + 1}`} data-step className="scroll-mt-32">
+                        <h2 className="flex items-center gap-4">
+                            <span
+                                className={cn(
+                                    "frame flex size-12 shrink-0 items-center justify-center font-pixel text-base transition-colors duration-300",
+                                    i <= active ? "bg-gold" : "bg-papier",
+                                )}
+                            >
+                                {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="display text-[clamp(1.5rem,2.6vw,2.25rem)]">{step.title}</span>
+                        </h2>
+                        <div className="guide-prose mt-8">{step.content}</div>
+                    </section>
+                ))}
             </div>
-        </main>
+        </div>
     );
 }

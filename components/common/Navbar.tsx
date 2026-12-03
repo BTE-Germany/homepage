@@ -1,249 +1,214 @@
 "use client";
 
-import Logo from "@/public/logo.png";
-import LogoAnimated from "@/public/logo_animated.gif";
-
-import { motion } from "motion/react";
 import Image from "next/image";
-import LanguageSwitcher from "./LanguageSwitcher";
+import { usePathname } from "@/i18n/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import HamburgerIcon from "../animate-ui/primitives/icons/hamburger";
-import TransitionLink from "./TransitionLink";
-import { IconChevronDown, IconCompass, IconHistory, IconMail, IconMap2, IconUser, IconUsers, IconCircles, IconShoppingBag } from '@tabler/icons-react';
-import { useEffect, useRef, useState, type ElementType } from "react";
-import TextZoop from "../animate-ui/primitives/texts/text-zoop";
+import { AnimatePresence, motion } from "motion/react";
+import LogoAnimated from "@/public/logo_animated.gif";
+import SmartLink, { isExternal } from "./SmartLink";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { setScrollLocked } from "./SmoothScroll";
+import { ButtonLink } from "@/components/brand/Button";
+import { Close, ExternalLink, Menu, Play, User } from "@/components/brand/icons";
+import { cn } from "@/lib/utils";
 
-type NavRoute = {
-    path: string;
-    name: string;
-    icon?: ElementType;
-};
+type NavRoute = { href: string; label: string };
+
+function useHideOnScroll() {
+    const [hidden, setHidden] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        let last = window.scrollY;
+        const onScroll = () => {
+            const y = window.scrollY;
+            setScrolled(y > 8);
+            if (Math.abs(y - last) < 6) return;
+            setHidden(y > last && y > 160);
+            last = y;
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+    return { hidden, scrolled };
+}
+
+export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+    return (
+        <span className={cn("group/logo flex items-center gap-3", className)}>
+            <span className="relative size-8 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/globe.svg" alt="" width={32} height={32} className="pixelated size-8 group-hover/logo:invisible" />
+                <Image src={LogoAnimated} alt="" width={32} height={32} unoptimized className="pixelated invisible absolute inset-0 size-8 group-hover/logo:visible" />
+            </span>
+            <span className={cn("display text-[1.0625rem] leading-none tracking-[-0.01em]", tone === "dark" ? "text-sand" : "text-kohle")}>
+                BTE Germany
+            </span>
+        </span>
+    );
+}
+
+function NavLink({ route, active, onNavigate }: { route: NavRoute; active: boolean; onNavigate?: () => void }) {
+    const external = isExternal(route.href);
+    return (
+        <SmartLink
+            href={route.href}
+            onClick={onNavigate}
+            aria-current={active ? "page" : undefined}
+            className="group/nav relative flex h-10 items-center gap-1 px-1 text-[0.9375rem] font-semibold [font-stretch:108%]"
+        >
+            <span>{route.label}</span>
+            {external && <ExternalLink aria-hidden width={24} height={24} className="-my-2 size-4 opacity-60" />}
+            <span
+                aria-hidden
+                className={cn(
+                    "absolute inset-x-1 bottom-1 h-1 origin-left bg-gold transition-transform duration-300 ease-[steps(4)]",
+                    active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100",
+                )}
+            />
+        </SmartLink>
+    );
+}
 
 export default function Navbar() {
     const t = useTranslations("Navbar");
+    const tc = useTranslations("Common");
+    const pathname = usePathname();
+    const { hidden, scrolled } = useHideOnScroll();
+
+    const [open, setOpen] = useState(false);
+    const menuButton = useRef<HTMLButtonElement>(null);
+    const navHidden = hidden && !open;
+
+    // Let elements that sit under the bar (e.g. the guide progress bar) follow it.
+    useEffect(() => {
+        document.documentElement.dataset.nav = navHidden ? "hidden" : "shown";
+    }, [navHidden]);
 
     const routes: NavRoute[] = [
-        { path: "/guides", name: t("join"), icon: IconCompass },
-        { path: "https://map.bte-germany.de", name: t("map"), icon: IconMap2 },
-        { path: "https://shop.bte-germany.de", name: t("shop"), icon: IconShoppingBag }
+        { href: "/guides", label: t("guides") },
+        { href: "/history", label: t("history") },
+        { href: "/team", label: t("team") },
+        { href: "/contact", label: t("contact") },
+        { href: "https://map.bte-germany.de", label: t("map") },
+        { href: "https://shop.bte-germany.de", label: t("shop") },
     ];
-    const aboutRoutes: NavRoute[] = [
-        { path: "/contact", name: t("contact"), icon: IconMail },
-        { path: "/history", name: t("history"), icon: IconHistory },
-        { path: "/team", name: t("team"), icon: IconUsers },
-        { path: "https://bte-germany.org/", name: t("association"), icon: IconCircles  },
-    ];
-
-    const [isExpanded, setIsExpanded] = useState(false);
-    const [isAboutExpanded, setIsAboutExpanded] = useState(false);
-    const aboutMenuRef = useRef<HTMLDivElement | null>(null);
-
-    const hideMobileMenu = () => setIsExpanded(false);
-    const closeAboutMenu = () => setIsAboutExpanded(false);
+    const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
     useEffect(() => {
-        const handleScroll = () => {
-            hideMobileMenu();
-            closeAboutMenu();
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    useEffect(() => {
-        if (!isAboutExpanded) return;
-
-        const handlePointerDown = (event: MouseEvent) => {
-            if (aboutMenuRef.current && !aboutMenuRef.current.contains(event.target as Node)) {
-                closeAboutMenu();
+        setScrollLocked(open);
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setOpen(false);
+                menuButton.current?.focus();
             }
         };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [open]);
 
-        document.addEventListener("mousedown", handlePointerDown);
-        return () => document.removeEventListener("mousedown", handlePointerDown);
-    }, [isAboutExpanded]);
-
-    const renderRouteLink = (route: NavRoute, onNavigate?: () => void) => {
-        const Icon = route.icon;
-
-        return (
-            <TransitionLink
-                key={route.name}
-                route={route.path}
-                callback={onNavigate}
-            >
-                <div className="flex items-center gap-2 whitespace-nowrap">
-                    {Icon ? <Icon size={18} stroke={2} className="shrink-0" /> : null}
-                    <TextZoop>{route.name}</TextZoop>
-                </div>
-            </TransitionLink>
-        );
-    };
+    // Close the menu whenever the route changes.
+    const [lastPath, setLastPath] = useState(pathname);
+    if (pathname !== lastPath) {
+        setLastPath(pathname);
+        setOpen(false);
+    }
 
     return (
         <>
-            <div className="h-16"></div>
-            <nav className="fixed top-0 left-0 w-full z-50 bg-transparent py-4 ">
-                <motion.div
-                    className="max-w-[90%] xl:max-w-[80%] mx-auto my-8"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.1, ease: [0.03, 0.72, 0.04, 0.98] }}
-                >
-                    <div className="bg-neutral-900/50 backdrop-blur-md rounded-2xl py-5 px-4 lg:px-8 border border-neutral-700/30 flex items-center justify-between">
-                        <motion.div initial="initial" whileHover="hovered">
-                            <TransitionLink route="/" callback={hideMobileMenu}>
-                                <div className="flex items-center gap-5 hover:**:data-static:hidden hover:**:data-animated:block">
-                                    <Image
-                                        src={Logo}
-                                        alt="BTE Germany Logo"
-                                        width={42}
-                                        height={42}
-                                        className="object-contain"
-                                        data-static
-                                    />
-                                    <Image
-                                        src={LogoAnimated}
-                                        alt="BTE Germany Logo"
-                                        width={42}
-                                        height={42}
-                                        className="object-contain hidden"
-                                        data-animated
-                                    />
-                                    <div className="text-lg overflow-hidden relative leading-5">
-                                        <TextZoop>BTE Germany</TextZoop>
-                                    </div>
-                                </div>
-                            </TransitionLink>
-                        </motion.div>
-                        <div className="flex gap-4 lg:gap-4 items-center justify-center">
-                            <div className="lg:flex gap-8 hidden items-center">
-                                <div className="flex gap-8 items-center justify-center">
-                                    {routes.map((route) => (
-                                        <motion.div
-                                            key={route.name}
-                                            initial="initial"
-                                            whileHover="hovered"
-                                            className="relative overflow-hidden leading-5"
-                                        >
-                                            {renderRouteLink(route, hideMobileMenu)}
-                                        </motion.div>
-                                    ))}
-                                </div>
+            <a href="#main" className="label sr-only z-[60] bg-gold px-4 py-3 text-kohle focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+                {tc("skipToContent")}
+            </a>
+            <header
+                className={cn(
+                    "fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] transition-[translate,background-color,box-shadow] duration-300 ease-glide",
+                    navHidden ? "-translate-y-full" : "translate-y-0",
+                    scrolled || open ? "bg-sand" : "bg-sand/0",
+                    // The bottom rule would peek out over the top edge while the bar is hidden.
+                    (scrolled || open) && !navHidden && "shadow-[0_3px_0_0_var(--color-kohle)]",
+                )}
+            >
+                <nav className="container-bte flex h-full items-center justify-between gap-6" aria-label={t("menu")}>
+                    <SmartLink href="/" aria-label={t("home")} className="-m-2 p-2">
+                        <Logo />
+                    </SmartLink>
 
-                                <div ref={aboutMenuRef} className="relative">
-                                    <motion.button
-                                        type="button"
-                                        initial="initial"
-                                        whileHover="hovered"
-                                        className="relative overflow-hidden leading-5 cursor-pointer flex items-center gap-2"
-                                        onClick={() => setIsAboutExpanded((prev) => !prev)}
-                                        aria-expanded={isAboutExpanded}
-                                    >
-                                        <IconUsers size={18} stroke={2} className="shrink-0" />
-                                        <TextZoop>{t('about')}</TextZoop>
-                                        <motion.span
-                                            animate={{ rotate: isAboutExpanded ? 180 : 0 }}
-                                            transition={{ duration: 0.2, ease: "easeOut" }}
-                                            className="ml-1"
-                                        >
-                                            <IconChevronDown size={16} stroke={2} />
-                                        </motion.span>
-                                    </motion.button>
-
-                                    <motion.div
-                                        initial={false}
-                                        animate={isAboutExpanded ? "open" : "closed"}
-                                        variants={{
-                                            open: {
-                                                opacity: 1,
-                                                y: 0,
-                                                pointerEvents: "auto",
-                                            },
-                                            closed: {
-                                                opacity: 0,
-                                                y: -8,
-                                                pointerEvents: "none",
-                                            },
-                                        }}
-                                        transition={{ duration: 0.2, ease: "easeOut" }}
-                                        className="bg-muted absolute flex flex-col gap-3 top-full rounded-lg py-4 px-6 left-1/2 -translate-x-1/2 translate-y-2 origin-top"
-                                    >
-                                        {aboutRoutes.map((route) => (
-                                            <motion.div
-                                                key={route.name}
-                                                initial="initial"
-                                                whileHover="hovered"
-                                                className="relative overflow-hidden leading-5"
-                                            >
-                                                {renderRouteLink(route, () => {
-                                                    hideMobileMenu();
-                                                    closeAboutMenu();
-                                                })}
-                                            </motion.div>
-                                        ))}
-                                    </motion.div>
-                                </div>
-                                
-                                <TransitionLink route="https://account.bte-germany.de">
-                                    <div className="rounded-full h-10 w-10 bg-muted-foreground/5 hover:bg-muted-foreground/10 transition-colors flex items-center justify-center">
-                                        <IconUser stroke={2} />
-                                    </div>
-                                </TransitionLink>
-                            </div>
-
-                            <LanguageSwitcher />
-
-                            <div className="block lg:hidden">
-                                <button
-                                    onClick={() => setIsExpanded((prev) => !prev)}
-                                    className="flex items-center justify-center"
-                                >
-                                    <HamburgerIcon active={isExpanded} />
-                                </button>
-                            </div>
-                        </div>
+                    <div className="hidden items-center gap-5 lg:flex">
+                        {routes.map((r) => (
+                            <NavLink key={r.href} route={r} active={isActive(r.href)} />
+                        ))}
                     </div>
 
-                    {/* Mobile Navbar popover */}
-                    <motion.div
-                        className="lg:hidden mx-4 rounded-b-2xl bg-neutral-900/50 backdrop-blur-md"
-                        initial={isExpanded ? "open" : "collapsed"}
-                        animate={isExpanded ? "open" : "collapsed"}
-                        variants={{
-                            open: {
-                                opacity: 1,
-                                height: "auto",
-                            },
-                            collapsed: { opacity: 0, height: 0 },
-                        }}
-                        transition={{
-                            type: "spring",
-                            duration: 0.5,
-                        }}
-                    >
-                        <div className="py-8 flex flex-col justify-center items-center gap-4">
-                            {[...routes, ...aboutRoutes].map((route) => (
-                                <motion.div
-                                    key={route.name}
-                                    initial="initial"
-                                    whileHover="hovered"
-                                    className="relative overflow-hidden leading-4"
-                                >
-                                    {renderRouteLink(route, hideMobileMenu)}
-                                </motion.div>
-                            ))}
+                    <div className="flex items-center gap-3">
+                        <LanguageSwitcher className="hidden sm:flex" />
+                        <SmartLink
+                            href="https://account.bte-germany.de"
+                            aria-label={t("account")}
+                            className="hidden size-10 items-center justify-center transition-colors hover:bg-kohle hover:text-sand sm:flex"
+                        >
+                            <User aria-hidden width={24} height={24} />
+                        </SmartLink>
+                        <ButtonLink href="/guides/visit-the-server" size="sm" icon={Play} className="hidden md:inline-flex">
+                            {t("play")}
+                        </ButtonLink>
+                        <button
+                            ref={menuButton}
+                            type="button"
+                            onClick={() => setOpen((v) => !v)}
+                            aria-expanded={open}
+                            aria-controls="mobile-menu"
+                            className="label flex h-10 cursor-pointer items-center gap-2 px-2 lg:hidden"
+                        >
+                            {open ? <Close aria-hidden width={24} height={24} /> : <Menu aria-hidden width={24} height={24} />}
+                            {open ? t("close") : t("menu")}
+                        </button>
+                    </div>
+                </nav>
+            </header>
 
-                            <TransitionLink route="https://account.bte-germany.de">
-                                <div className="rounded-full h-10 w-10 bg-muted-foreground/5 hover:bg-muted-foreground/10 transition-colors flex items-center justify-center">
-                                    <IconUser stroke={2} />
-                                </div>
-                            </TransitionLink>
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        id="mobile-menu"
+                        className="on-dark fixed inset-0 z-40 flex flex-col bg-ozean pt-[var(--nav-h)] text-sand lg:hidden"
+                        initial={{ clipPath: "inset(0 0 100% 0)" }}
+                        animate={{ clipPath: "inset(0 0 0% 0)" }}
+                        exit={{ clipPath: "inset(0 0 100% 0)" }}
+                        transition={{ duration: 0.42, ease: (p: number) => Math.round(p * 8) / 8 }}
+                        data-lenis-prevent
+                    >
+                        <ul className="container-bte flex flex-1 flex-col justify-center gap-1 overflow-y-auto py-8">
+                            {routes.map((r, i) => (
+                                <motion.li
+                                    key={r.href}
+                                    initial={{ y: 24, opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    transition={{ delay: 0.18 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                                >
+                                    <SmartLink
+                                        href={r.href}
+                                        onClick={() => setOpen(false)}
+                                        aria-current={isActive(r.href) ? "page" : undefined}
+                                        className="display group flex items-center gap-4 py-2 text-[clamp(2.25rem,9vw,3.5rem)] aria-[current=page]:text-gold"
+                                    >
+                                        <span className="label w-8 text-sm text-sand/50">{String(i + 1).padStart(2, "0")}</span>
+                                        {r.label}
+                                        {isExternal(r.href) && <ExternalLink aria-hidden width={48} height={48} className="size-8 opacity-50" />}
+                                    </SmartLink>
+                                </motion.li>
+                            ))}
+                        </ul>
+                        <div className="container-bte flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-sand/20 py-6">
+                            <LanguageSwitcher tone="dark" />
+                            <ButtonLink href="https://account.bte-germany.de" variant="sand" size="sm" icon={User}>
+                                {t("account")}
+                            </ButtonLink>
                         </div>
                     </motion.div>
-                </motion.div>
-            </nav>
+                )}
+            </AnimatePresence>
         </>
     );
 }

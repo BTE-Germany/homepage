@@ -1,0 +1,500 @@
+/* BTE Germany — Corporate Identity document. Print: A4 landscape. */
+
+:root {
+    /* Core */
+    --kohle: #202020;
+    --sand: #f4ecdd;
+    --ozean: #1d2a75;
+    --gold: #ffce00;
+    --rot: #e63c45;
+    --gras: #2d912c;
+    /* Support */
+    --papier: #fffbf3;
+    --sand-2: #e9ddc7;
+    --stein: #6e675b;
+    --tiefsee: #111850;
+    --himmel: #2b50b8;
+    --bernstein: #ffaf36;
+    --ziegel: #c42530;
+    --tanne: #1f662b;
+
+    --px: 3px;
+    --font-display: "Archivo", system-ui, sans-serif;
+    --font-pixel: "Silkscreen", ui-monospace, monospace;
+}
+
+@page {
+    size: 297mm 210mm;
+    margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: #6e675b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body {
+    font-family: var(--font-display);
+    font-stretch: 100%;
+    color: var(--kohle);
+    font-size: 10.5pt;
+    line-height: 1.5;
+}
+
+@media screen {
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12mm;
+        padding: 12mm 0;
+    }
+}
+
+img {
+    display: block;
+}
+
+/* ---------- Page scaffolding ---------- */
+
+.page {
+    width: 297mm;
+    height: 210mm;
+    position: relative;
+    overflow: hidden;
+    background: var(--sand);
+    padding: 16mm 18mm 14mm;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    break-after: page;
+}
+
+.page.dark {
+    background: var(--tiefsee);
+    color: var(--sand);
+}
+
+.page.ozean {
+    background: var(--ozean);
+    color: var(--sand);
+}
+
+.page.gold {
+    background: var(--gold);
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-pixel);
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--stein);
+    margin-bottom: 9mm;
+}
+
+.dark .page-head,
+.ozean .page-head {
+    color: color-mix(in srgb, var(--sand) 60%, transparent);
+}
+
+.page-head .chapter {
+    display: flex;
+    gap: 3mm;
+    align-items: center;
+}
+
+.page-head .chapter::before {
+    content: "";
+    width: 2.2mm;
+    height: 2.2mm;
+    background: currentColor;
+}
+
+.page-foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-pixel);
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--stein);
+    padding-top: 5mm;
+}
+
+.dark .page-foot,
+.ozean .page-foot {
+    color: color-mix(in srgb, var(--sand) 55%, transparent);
+}
+
+/* ---------- Type ---------- */
+
+.display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.92;
+}
+
+h1.display {
+    font-size: 58pt;
+}
+
+h2.display {
+    font-size: 34pt;
+}
+
+h3 {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 13pt;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 2mm;
+}
+
+.lead {
+    font-size: 13pt;
+    line-height: 1.45;
+    max-width: 150mm;
+}
+
+.muted {
+    color: var(--stein);
+}
+
+.dark .muted,
+.ozean .muted {
+    color: color-mix(in srgb, var(--sand) 72%, transparent);
+}
+
+.label {
+    font-family: var(--font-pixel);
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+}
+
+.small {
+    font-size: 8.5pt;
+    line-height: 1.45;
+}
+
+.num {
+    font-family: var(--font-pixel);
+    font-size: 7pt;
+    letter-spacing: 0.06em;
+}
+
+p + p {
+    margin-top: 2.5mm;
+}
+
+/* ---------- Layout helpers ---------- */
+
+.row {
+    display: flex;
+    gap: 8mm;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7mm;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6mm;
+}
+
+.grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4mm;
+}
+
+.fill {
+    flex: 1;
+}
+
+.mt-s { margin-top: 3mm; }
+.mt-m { margin-top: 6mm; }
+.mt-l { margin-top: 10mm; }
+.mb-s { margin-bottom: 3mm; }
+.mb-m { margin-bottom: 6mm; }
+
+/* ---------- Brand primitives ---------- */
+
+/* Pixel frame: four hard shadows leave the corners open, like a pixel-art outline. */
+.frame {
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--kohle),
+        0 var(--px) 0 0 var(--kohle),
+        calc(var(--px) * -1) 0 0 0 var(--kohle),
+        var(--px) 0 0 0 var(--kohle);
+}
+
+.frame.raised {
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--kohle),
+        0 var(--px) 0 0 var(--kohle),
+        calc(var(--px) * -1) 0 0 0 var(--kohle),
+        var(--px) 0 0 0 var(--kohle),
+        calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--kohle);
+}
+
+.dark .frame,
+.ozean .frame {
+    --kohle: #f4ecdd;
+}
+
+.notch {
+    --n: 2.4mm;
+    clip-path: polygon(
+        var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n),
+        100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%,
+        var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)
+    );
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6mm;
+    font-family: var(--font-pixel);
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1.2mm 2.2mm;
+    background: var(--kohle);
+    color: var(--sand);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.tag.gold {
+    background: var(--gold);
+    color: var(--kohle);
+}
+
+.tag.sand {
+    background: var(--sand);
+    color: var(--kohle);
+}
+
+.tag.outline {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.coord::before {
+    content: "";
+    width: 1.6mm;
+    height: 1.6mm;
+    background: var(--rot);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 2mm;
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: 9pt;
+    padding: 2.6mm 4.4mm;
+    background: var(--gold);
+    color: var(--kohle);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.btn.ozean {
+    background: var(--ozean);
+    color: var(--sand);
+}
+
+.btn.ghost {
+    background: transparent;
+}
+
+.btn.hover {
+    transform: translate(-1px, -1px);
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--kohle),
+        0 var(--px) 0 0 var(--kohle),
+        calc(var(--px) * -1) 0 0 0 var(--kohle),
+        var(--px) 0 0 0 var(--kohle),
+        calc(var(--px) * 3) calc(var(--px) * 3) 0 0 var(--kohle);
+}
+
+.btn.pressed {
+    transform: translate(calc(var(--px) * 2), calc(var(--px) * 2));
+}
+
+.btn svg,
+.ico {
+    width: 4mm;
+    height: 4mm;
+    fill: currentColor;
+}
+
+.swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4mm;
+    min-height: 44mm;
+}
+
+.swatch .name {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 14pt;
+    letter-spacing: -0.01em;
+    line-height: 1;
+}
+
+.swatch .values {
+    font-family: var(--font-pixel);
+    font-size: 6.4pt;
+    letter-spacing: 0.04em;
+    line-height: 1.55;
+    text-transform: uppercase;
+}
+
+.photo {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.photo .tag {
+    position: absolute;
+    left: 3mm;
+    bottom: 3mm;
+}
+
+.rule {
+    height: 0;
+    border-top: 1.5px solid currentColor;
+    opacity: 0.18;
+}
+
+.check,
+.cross {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6mm;
+    font-family: var(--font-pixel);
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.check::before,
+.cross::before {
+    content: "";
+    width: 2.4mm;
+    height: 2.4mm;
+    background: var(--gras);
+}
+
+.cross::before {
+    background: var(--rot);
+}
+
+.dont {
+    position: relative;
+}
+
+.dont::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--rot) calc(50% - 1px), var(--rot) calc(50% + 1px), transparent calc(50% + 1px));
+    pointer-events: none;
+}
+
+.blockgrid {
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1px);
+    background-size: 4mm 4mm;
+}
+
+table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+}
+
+table.spec th {
+    text-align: left;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--stein);
+    padding: 0 3mm 2mm 0;
+    border-bottom: 1.5px solid var(--kohle);
+}
+
+.dark table.spec th {
+    color: color-mix(in srgb, var(--sand) 60%, transparent);
+    border-color: var(--sand);
+}
+
+table.spec td {
+    padding: 2.2mm 3mm 2.2mm 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    vertical-align: top;
+}
+
+.big-num {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 40pt;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+}
+
+.chapter-num {
+    font-family: var(--font-pixel);
+    font-size: 120pt;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+}
+
+.pixel-germany rect {
+    shape-rendering: crispEdges;
+}

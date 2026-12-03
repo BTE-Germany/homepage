@@ -17,6 +17,9 @@ export type GuideFrontmatter = {
 export type GuideMeta = GuideFrontmatter & {
     id: string;
     category: GuideCategory;
+    /** Estimated reading time, at 200 words per minute. */
+    readMinutes: number;
+    stepCount: number;
 };
 
 export type GuideData = GuideMeta & {
@@ -33,6 +36,11 @@ function resolveGuideFilePath(locale: string, id: string): string | null {
     if (fs.existsSync(fallbackPath)) return fallbackPath;
 
     return null;
+}
+
+function readMinutes(body: string): number {
+    const words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
 }
 
 // Splits a guide's markdown body into steps at each `## ` heading.
@@ -71,12 +79,15 @@ export function getGuideData(locale: string, id: string): GuideData | null {
     const raw = fs.readFileSync(filePath, "utf-8");
     const { data, content } = matter(raw);
 
+    const steps = splitIntoSteps(content);
     return {
         id,
         category,
         title: data.title ?? id,
         description: data.description ?? "",
-        steps: splitIntoSteps(content),
+        readMinutes: readMinutes(content),
+        stepCount: steps.length,
+        steps,
     };
 }
 
@@ -87,13 +98,15 @@ export function getAllGuidesMeta(locale: string): GuideMeta[] {
             if (!filePath) return null;
 
             const raw = fs.readFileSync(filePath, "utf-8");
-            const { data } = matter(raw);
+            const { data, content } = matter(raw);
 
             return {
                 id,
                 category,
                 title: data.title ?? id,
                 description: data.description ?? "",
+                readMinutes: readMinutes(content),
+                stepCount: splitIntoSteps(content).length,
             } satisfies GuideMeta;
         })
         .filter((guide): guide is GuideMeta => guide !== null);

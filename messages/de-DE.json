@@ -1,63 +1,139 @@
 {
+    "Meta": {
+        "title": "BTE Germany: Deutschland in Minecraft im Maßstab 1:1",
+        "description": "Wir bauen Deutschland in Minecraft nach, im Maßstab 1:1, Block für Block. Besuch unseren Java-Server, lern unsere Bautechniken und werde Builder.",
+        "guides": {
+            "title": "Guides: Server besuchen und losbauen",
+            "description": "Schritt-für-Schritt-Guides für BTE Germany: Minecraft-Server besuchen, erste Plots bauen, Modpack installieren, Koordinaten und Höhen messen."
+        },
+        "history": {
+            "title": "Unsere Geschichte seit 2020",
+            "description": "Wie BTE Germany im März 2020 startete und zum eingetragenen Verein wurde: Bauevents, TV-Berichte, die BTE Games und weitere Meilensteine."
+        },
+        "team": {
+            "title": "Unser Team",
+            "description": "Lern die Ehrenamtlichen hinter BTE Germany kennen: Manager, Moderation, Entwicklung, Support, Plot-Team und Social Media."
+        },
+        "contact": {
+            "title": "Kontakt",
+            "description": "So erreichst du BTE Germany: allgemeine Fragen, Moderation und Entbannungen, technischer Kontakt, Presse und Social Media."
+        },
+        "imageAlt": "{place}, in Minecraft im Maßstab 1:1 nachgebaut",
+        "communityAlt": "Eine große Gruppe von BTE-Germany-Buildern in einer nachgebauten deutschen Straße in Minecraft"
+    },
     "Common": {
-        "backToTop": "Nach oben"
+        "backToTop": "Nach oben",
+        "skipToContent": "Zum Inhalt springen",
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "opensInNewTab": "öffnet in neuem Tab",
+        "serverAddress": "Serveradresse",
+        "copiedToast": "Füg sie in Minecraft unter Mehrspieler → Server hinzufügen ein."
     },
     "Navbar": {
         "language": "Sprache",
-        "join": "Guides",
+        "guides": "Guides",
         "map": "Karte",
         "history": "Geschichte",
         "about": "Über uns",
         "contact": "Kontakt",
         "association": "Verein",
         "shop": "Shop",
-        "team": "Unser Team"
-    },
-    "Team": {
-        "title": "Unser Team",
-        "subText": "Die Menschen hinter BTE Germany",
-        "categories": {
-            "manager": "Manager",
-            "moderator": "Moderator",
-            "dev": "Dev",
-            "support": "Support",
-            "plot": "Plot",
-            "socialMedia": "Social Media"
-        }
+        "team": "Team",
+        "account": "Konto",
+        "play": "Jetzt spielen",
+        "menu": "Menü",
+        "close": "Schließen",
+        "home": "Startseite"
     },
     "Home": {
         "hero": {
-            "title": "Wir bauen Deutschland in Minecraft.",
-            "moreInfo": "Mehr Infos"
+            "eyebrow": "BuildTheEarth Germany · seit 2020",
+            "title": "Wir bauen <mark>Deutschland</mark> in Minecraft.",
+            "lead": "Jede Straße, jedes Dach, jede Parkbank, im Maßstab 1:1. Gebaut von Spieler:innen, offen für alle.",
+            "becomeBuilder": "Builder werden",
+            "edition": "Java Edition · ab 1.20",
+            "stamp": "Maßstab",
+            "scroll": "Scrollen"
+        },
+        "ticker": {
+            "label": "Gerade im Bau"
         },
         "stats": {
-            "worldSize": "Weltgröße",
-            "builders": "Builder:innen",
-            "totalArea": "Fertiggestellte Fläche"
+            "eyebrow": "In Zahlen",
+            "title": "Ein Land. Viele Hände.",
+            "builders": "Builder im Team",
+            "places": "Orte im Bau",
+            "years": "Jahre Bauzeit",
+            "worldSize": "GB Weltdaten",
+            "discord": "Leute auf unserem Discord",
+            "live": "Live"
         },
         "about": {
-            "heading": "Über uns",
-            "title": "Wir sind BTE Germany.",
-            "paragraph": "BTE Germany ist ein gemeinschaftliches Minecraft-Projekt, das sich der detailgetreuen Nachbildung ganz Deutschlands verschrieben hat. Unsere Mission ist es, eine präzise und immersive Darstellung der Städte, Landschaften und Sehenswürdigkeiten Deutschlands im Minecraft-Universum zu erstellen.",
-            "joinUs": "Mach mit"
-        },
-        "community": {
-            "heading": "Unsere Community",
-            "title": "Eine passionierte Community von Buildern.",
-            "paragraph": "Bei BTE Germany liegt unsere Stärke in unserer lebendigen und engagierten Community von Minecraft-Enthusiasten. Gemeinsam arbeiten wir daran, die Vision von Deutschland zum Leben zu erwecken, indem wir Ideen, Fähigkeiten und Kreativität austauschen, um sicherzustellen, dass jedes Detail präzise umgesetzt wird.",
-            "joinDiscord": "Tritt unserem Discord bei"
+            "eyebrow": "Die Idee",
+            "title": "1:1 heißt 1:1.",
+            "paragraph": "In Minecraft ist ein Block ein Kubikmeter. Genau so bauen wir: echte Koordinaten von der Karte, echte Höhen aus Geländedaten, echte Fassaden nach Fotos. Ist ein Haus 12 Meter hoch, bekommt es 12 Blöcke.",
+            "facts": {
+                "scale": {
+                    "title": "1 Block = 1 m³",
+                    "text": "Die Spielwelt ist so groß wie die echte. Allein Deutschland nimmt davon rund 357.000 km² ein."
+                },
+                "coords": {
+                    "title": "Echte Koordinaten",
+                    "text": "Mit /tpll teleportierst du dich zu jeder Koordinate aus Google Maps. Jedes Gebäude steht genau da, wo es auch in echt steht."
+                },
+                "terrain": {
+                    "title": "Echtes Gelände",
+                    "text": "Hügel, Flüsse und Täler werden aus Höhendaten erzeugt. Wir bauen auf dem echten Boden."
+                }
+            }
         },
         "map": {
+            "eyebrow": "Wo wir bauen",
+            "title": "{count} Orte und es werden mehr.",
+            "paragraph": "Jeder goldene Block hat mindestens einen Ort im Bau, rote Blöcke drei oder mehr. Zeig auf einen Block, um zu sehen, wo er liegt.",
+            "liveMap": "Live-Karte öffnen",
+            "legendBuilt": "1–2 Orte",
+            "legendHot": "3+ Orte",
+            "legendLand": "Noch frei",
+            "tooltip": "{count, plural, one {# Ort} other {# Orte}}",
             "buildingIn": "Wir bauen in"
         },
+        "join": {
+            "eyebrow": "Mitmachen",
+            "title": "In drei Schritten vom Besuch zum Builder.",
+            "cta": "Zum Guide",
+            "steps": {
+                "visit": {
+                    "title": "Server besuchen",
+                    "text": "Komm mit Minecraft Java Edition vorbei und schau dich um. Ganz ohne Bewerbung."
+                },
+                "plot": {
+                    "title": "Zwei Plots bauen",
+                    "text": "Üb im Plotsystem auf vorbereiteten Grundstücken. Unser Plot-Team prüft sie und gibt dir Feedback."
+                },
+                "apply": {
+                    "title": "Builder werden",
+                    "text": "Bewirb dich mit deinen zwei angenommenen Plots und bau in deiner eigenen Stadt."
+                }
+            }
+        },
+        "community": {
+            "eyebrow": "Community",
+            "title": "Ein Land baut niemand allein.",
+            "paragraph": "Das ganze Projekt organisiert sich auf unserem Discord. Stell Fragen, zeig Screenshots, finde Leute, die in deiner Stadt bauen, oder häng einfach im Voice-Chat ab.",
+            "joinDiscord": "Zum Discord",
+            "youtube": "Auf YouTube ansehen"
+        },
         "cta": {
-            "title": "Werde Teil von etwas Großem.",
-            "paragraph": "Werde noch heute Mitglied bei BTE Germany und trage zum größten Minecraft-Projekt Deutschlands bei. Egal, ob du ein erfahrener Baumeister bist oder gerade erst anfängst, in unserer Community ist Platz für dich. Hilf uns dabei, die Zukunft von BTE Germany zu gestalten, und hinterlasse deine Spuren auf dieser unglaublichen Reise.",
-            "joinNow": "Jetzt mitmachen"
+            "title": "Deine Stadt wartet.",
+            "paragraph": "Irgendwo auf der Karte gibt es eine Straße, die noch niemand gebaut hat. Vielleicht ist es deine.",
+            "joinNow": "Los geht's mit den Guides"
         }
     },
     "History": {
         "hero": {
+            "eyebrow": "Seit März 2020",
             "title": "Unsere Geschichte",
             "subText": "Wusstest du schon: Unsere Mission, die gesamte Erde 1:1 in Minecraft nachzubauen, hat bereits 2020 ihren Anfang gefunden. Lass uns einen Blick zurück auf die bedeutendsten Meilensteine werfen, die das Projekt zu dem gemacht haben, was es heute ist."
         },
@@ -119,7 +195,8 @@
     },
     "Guides": {
         "hero": {
-            "title": "Guides",
+            "eyebrow": "Guides",
+            "title": "Alles, was du zum Losbauen brauchst.",
             "subText": "Hier findest du alle wichtigen Informationen, die du benötigst, um Teil unserer Community zu werden und mit uns gemeinsam Deutschland in Minecraft nachzubauen."
         },
         "join": {
@@ -132,17 +209,55 @@
             "label": "Fortschritt",
             "next": "Weiter",
             "previous": "Zurück"
+        },
+        "readTime": "{min} Min. Lesezeit",
+        "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
+        "step": "Schritt {n}",
+        "onThisPage": "Auf dieser Seite",
+        "allGuides": "Alle Guides",
+        "nextGuide": "Nächster Guide",
+        "previousGuide": "Vorheriger Guide",
+        "notFound": {
+            "title": "Guide nicht gefunden",
+            "text": "Diesen Guide gibt es nicht. Such dir einen aus der Übersicht aus.",
+            "back": "Zurück zu den Guides"
+        }
+    },
+    "Team": {
+        "eyebrow": "Team",
+        "title": "Die Menschen hinter BTE Germany.",
+        "subText": "Alle hier machen das in ihrer Freizeit: moderieren, Plots prüfen, Code schreiben, Fragen beantworten und Videos drehen.",
+        "members": "{count, plural, one {# Person} other {# Personen}}",
+        "joinTitle": "Lust mitzuhelfen?",
+        "joinText": "Wir suchen immer Leute, die hinter den Kulissen mit anpacken.",
+        "joinCta": "Werde Teil des Teams",
+        "categories": {
+            "manager": "Manager",
+            "moderator": "Moderator",
+            "dev": "Dev",
+            "support": "Support",
+            "plot": "Plot",
+            "socialMedia": "Social Media"
         }
     },
     "Contact": {
-        "title": "Kontakt",
-        "subText": "Hier findest du alle Anlaufstellen für deine verschiedensten Anliegen an unser Team",
+        "eyebrow": "Kontakt",
+        "title": "Schreib uns.",
+        "subText": "Mit dem richtigen Postfach geht's schneller. Für kurze Fragen ist unser Discord meist der schnellste Weg.",
         "info": "Allgemeine Anfragen und Unterstützung",
         "moderation": "Moderation und Entbannungsanträge",
         "general": "Allgemeiner und technischer Kontakt",
-        "social": "Kontakt für soziale Medien und PR"
+        "social": "Kontakt für soziale Medien und PR",
+        "infoText": "Fragen zum Projekt, zum Server oder zum Verein.",
+        "moderationText": "Meldungen, Banns und Entbannungsanträge.",
+        "discordTitle": "Am schnellsten: Discord",
+        "discordText": "Öffne ein Ticket in unserem Support-Channel. Meistens ist jemand aus dem Team online.",
+        "discordCta": "Discord öffnen",
+        "copyEmail": "E-Mail-Adresse kopieren",
+        "write": "E-Mail schreiben"
     },
     "Footer": {
+        "tagline": "Deutschland in Minecraft. 1:1, Block für Block.",
         "notAffiliated": "BTE Germany steht in keiner Verbindung zu Mojang AB oder Microsoft Corporation und wird von diesen Unternehmen nicht unterstützt.",
         "legalNotice": "Impressum",
         "privacyPolicy": "Datenschutzerklärung",
@@ -151,9 +266,10 @@
         "rules": "Regeln",
         "associationDesc": "BuildTheEarth Germany e.V. - Die Erde im Maßstab 1:1 in Minecraft nachbauen.",
         "header": {
-            "socials": "Socials",
-            "join":  "Mach mit",
-            "external": "Mehr vom Projekt"
+            "socials": "Social",
+            "play": "Spielen",
+            "about": "Über uns",
+            "more": "Mehr"
         },
         "guides": {
             "visit": "Besuche den Server",
@@ -163,12 +279,19 @@
         "external": {
             "association": "Unser Verein",
             "international": "BuildTheEarth international",
-            "map": "Globale Karte"
+            "map": "Globale Karte",
+            "liveMap": "Live-Karte"
         }
     },
     "CookieBanner": {
         "title": "Wir nutzen Cookies.",
         "message": "BTE Germany verwendet ausschließlich notwendige Cookies, um die Funktionalität der Website zu gewährleisten.",
         "accept": "Verstanden"
+    },
+    "NotFound": {
+        "eyebrow": "Fehler 404",
+        "title": "Dieser Chunk ist noch nicht geladen.",
+        "text": "Die Seite gibt es nicht oder sie ist umgezogen. Unser Team sucht schon nach den fehlenden Blöcken.",
+        "home": "Zurück zum Start"
     }
 }

@@ -1,59 +1,55 @@
 "use client";
 
-import { IconCheck, IconCookieFilled } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
+import { Button } from "@/components/brand/Button";
+import { Check, InfoBox } from "@/components/brand/icons";
 
+/** We only set necessary cookies, so this is a notice, not a consent dialog. */
 export default function CookieNotice() {
     const t = useTranslations("CookieBanner");
-
-    const [isVisible, setIsVisible] = useState(false);
+    const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const consent = localStorage.getItem("cookie-consent");
-        if (!consent) {
-            setIsVisible(true);
+        if (!localStorage.getItem("cookie-consent")) {
+            const id = setTimeout(() => setVisible(true), 1200);
+            return () => clearTimeout(id);
         }
     }, []);
 
     return (
-        <div className="fixed bottom-0 right-0 p-8 z-50">
-            <AnimatePresence>
-                {!isVisible ? null : (
-                    <motion.div
-                        className="bg-background p-4 rounded-lg shadow-md max-w-md border"
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 50 }}
-                        transition={{ duration: 0.3, ease: [0.03, 0.72, 0.04, 0.98] }}
-                    >
-                        <div className="flex items-center mb-4">
-                            <IconCookieFilled
-                                className="inline-block mr-4 text-white"
-                                size={28}
-                            />
-                            <h1 className=" font-medium">{t("title")}</h1>
+        <AnimatePresence>
+            {visible && (
+                <motion.aside
+                    aria-label={t("title")}
+                    className="frame fixed right-4 bottom-4 left-4 z-50 bg-papier p-5 sm:left-auto sm:max-w-sm"
+                    initial={{ y: 24, opacity: 0, scale: 0.96 }}
+                    animate={{ y: 0, opacity: 1, scale: 1 }}
+                    exit={{ y: 24, opacity: 0, transition: { duration: 0.16 } }}
+                    transition={{ duration: 0.36, ease: [0.34, 1.56, 0.64, 1] }}
+                >
+                    <div className="flex items-start gap-3">
+                        <InfoBox aria-hidden width={24} height={24} className="mt-0.5 shrink-0" />
+                        <div>
+                            <p className="font-bold [font-stretch:112%]">{t("title")}</p>
+                            <p className="mt-1 text-sm text-stein">{t("message")}</p>
                         </div>
-                        <p className="text-sm text-muted-foreground">{t("message")}</p>
-
-                        <div className="mt-4 flex justify-end">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {
-                                    localStorage.setItem("cookie-consent", "true");
-                                    setIsVisible(false);
-                                }}
-                            >
-                                <IconCheck size={16} />
-                                {t("accept")}
-                            </Button>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
+                    </div>
+                    <div className="mt-4 flex justify-end">
+                        <Button
+                            size="sm"
+                            icon={Check}
+                            onClick={() => {
+                                localStorage.setItem("cookie-consent", "true");
+                                setVisible(false);
+                            }}
+                        >
+                            {t("accept")}
+                        </Button>
+                    </div>
+                </motion.aside>
+            )}
+        </AnimatePresence>
     );
 }

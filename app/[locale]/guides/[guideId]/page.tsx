@@ -1,78 +1,134 @@
-import Link from "next/link";
-import Heading from "@/components/animate-ui/primitives/texts/heading";
-import { getAllGuidesMeta, getGuideData } from "@/lib/guides/content";
-import { guideMdxComponents } from "@/components/guides/mdx/components";
-import { GuideContent } from "@/components/guides/GuideContent";
+import type { Metadata } from "next";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { getTranslations } from "next-intl/server";
+import Page from "@/components/common/Page";
+import SmartLink from "@/components/common/SmartLink";
+import { ButtonLink } from "@/components/brand/Button";
+import Reveal from "@/components/brand/Reveal";
+import Tag from "@/components/brand/Tag";
+import { ArrowLeft, ArrowRight } from "@/components/brand/icons";
+import { GuideContent } from "@/components/guides/GuideContent";
+import { GuideIcon } from "@/components/guides/guideIcons";
+import { guideMdxComponents } from "@/components/guides/mdx/components";
+import { getAllGuidesMeta, getGuideData, type GuideMeta } from "@/lib/guides/content";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/common/JsonLd";
 
-export default async function GuideDetailPage({
-    params,
-}: {
-    params: Promise<{ locale: string; guideId: string }>;
-}) {
+type Params = { params: Promise<{ locale: string; guideId: string }> };
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+    const { locale, guideId } = await params;
+    const guide = getGuideData(locale, guideId);
+    if (!guide) return { robots: { index: false } };
+    return pageMetadata({ locale, path: `/guides/${guide.id}`, title: guide.title, description: guide.description, type: "article" });
+}
+
+function NeighbourLink({ guide, direction, label }: { guide: GuideMeta; direction: "previous" | "next"; label: string }) {
+    return (
+        <SmartLink href={`/guides/${guide.id}`} className="group flex">
+            <div className={`raised raised-hover flex w-full items-center gap-5 bg-papier p-5 sm:p-6 ${direction === "next" ? "flex-row-reverse text-right" : ""}`}>
+                {direction === "previous" ? (
+                    <ArrowLeft aria-hidden width={24} height={24} className="shrink-0 transition-transform duration-200 ease-snap group-hover:-translate-x-1.5" />
+                ) : (
+                    <ArrowRight aria-hidden width={24} height={24} className="shrink-0 transition-transform duration-200 ease-snap group-hover:translate-x-1.5" />
+                )}
+                <div className="min-w-0 flex-1">
+                    <p className="label text-xs text-stein">{label}</p>
+                    <p className="display mt-2 text-xl">{guide.title}</p>
+                </div>
+                <span className="frame hidden size-12 shrink-0 items-center justify-center bg-gold sm:flex">
+                    <GuideIcon id={guide.id} />
+                </span>
+            </div>
+        </SmartLink>
+    );
+}
+
+export default async function GuideDetailPage({ params }: Params) {
     const { locale, guideId } = await params;
     const guide = getGuideData(locale, guideId);
     const t = await getTranslations({ locale, namespace: "Guides" });
 
     if (!guide) {
         return (
-            <div className="container mx-auto mt-36 flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center w-full">
-                <Heading size="half" inline>Guide not found</Heading>
-                <p className="max-w-xl text-sm text-muted-foreground">
-                    The requested guide could not be found. Please choose one of the guides from the overview.
-                </p>
-                <Link href={`/${locale}/guides`} className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-                    Back to guides
-                </Link>
-            </div>
+            <Page>
+                <section className="container-bte flex min-h-[70svh] flex-col items-start justify-center gap-6 pt-[var(--nav-h)]">
+                    <h1 className="display text-[clamp(2.5rem,5vw,4rem)]">{t("notFound.title")}</h1>
+                    <p className="max-w-xl text-lg text-stein">{t("notFound.text")}</p>
+                    <ButtonLink href="/guides" icon={ArrowLeft}>
+                        {t("notFound.back")}
+                    </ButtonLink>
+                </section>
+            </Page>
         );
     }
 
-    const allGuides = getAllGuidesMeta(locale);
-    const categories = [...new Set(allGuides.map((item) => item.category))];
+    const all = getAllGuidesMeta(locale);
+    const index = all.findIndex((g) => g.id === guide.id);
+    const previous = index > 0 ? all[index - 1] : null;
+    const next = index < all.length - 1 ? all[index + 1] : null;
 
     const steps = await Promise.all(
         guide.steps.map(async (step) => {
-            const { content } = await compileMDX({
-                source: step.body,
-                components: guideMdxComponents,
-            });
+            const { content } = await compileMDX({ source: step.body, components: guideMdxComponents });
             return { title: step.title, content };
         }),
     );
 
     return (
-        <div className="container mx-auto mt-24 flex flex-col gap-8 px-6 py-8 lg:flex-row lg:gap-10">
-            <aside className="rounded-2xl border border-border/70 bg-card/70 p-6 shadow-sm lg:sticky lg:top-36 lg:h-fit">
-                <div className="mt-4 flex flex-col gap-4">
-                    {categories.map((category) => (
-                        <section key={category} className="flex flex-col items-center gap-2 w-full">
-                            <h2 className="text-lg font-semibold">
-                                {t(`${category}.title`)}
-                            </h2>
-
-                            {allGuides
-                                .filter((item) => item.category === category)
-                                .map((item) => {
-                                    const active = item.id === guide.id;
-                                    return (
-                                        <Link
-                                            key={item.id}
-                                            href={`/${locale}/guides/${item.id}`}
-                                            className={`w-full text-center rounded-lg px-3 py-2 text-sm transition ${active ? "bg-primary text-primary-foreground" : "bg-background/70 hover:bg-muted"}`}
-                                        >
-                                            {item.title}
-                                        </Link>
-                                    );
-                                })}
-                        </section>
-                    ))}
+        <Page>
+            <header className="container-bte pt-[calc(var(--nav-h)+3.5rem)] pb-14 sm:pt-[calc(var(--nav-h)+5rem)] sm:pb-20">
+                <Reveal on="load">
+                    <nav aria-label="Breadcrumb">
+                        <ol className="label flex flex-wrap items-center gap-2 text-xs text-stein">
+                            <li>
+                                <SmartLink href="/guides" className="hover:text-kohle">
+                                    {t("allGuides")}
+                                </SmartLink>
+                            </li>
+                            <li aria-hidden>/</li>
+                            <li>
+                                <SmartLink href={`/guides#${guide.category}`} className="hover:text-kohle">
+                                    {t(`${guide.category}.title`)}
+                                </SmartLink>
+                            </li>
+                        </ol>
+                    </nav>
+                </Reveal>
+                <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
+                    <div className="lg:col-span-8">
+                        <Reveal as="h1" type="lines" on="load" delay={0.05} className="display text-[clamp(2.5rem,6vw,5.25rem)]">
+                            {guide.title}
+                        </Reveal>
+                        <Reveal on="load" delay={0.2}>
+                            <p className="mt-6 max-w-2xl text-lg text-stein sm:text-xl">{guide.description}</p>
+                        </Reveal>
+                    </div>
+                    <Reveal on="load" delay={0.3} className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
+                        <span className="frame flex size-12 items-center justify-center bg-gold">
+                            <GuideIcon id={guide.id} />
+                        </span>
+                        <Tag tone="outline">{t("readTime", { min: guide.readMinutes })}</Tag>
+                        <Tag tone="outline">{t("steps", { count: guide.stepCount })}</Tag>
+                    </Reveal>
                 </div>
-            </aside>
+            </header>
 
-            <GuideContent guideTitle={guide.title} steps={steps} />
-        </div>
+            <BreadcrumbJsonLd
+                locale={locale}
+                items={[
+                    { name: t("allGuides"), path: "/guides" },
+                    { name: guide.title, path: `/guides/${guide.id}` },
+                ]}
+            />
+            <GuideContent steps={steps} />
+
+            {(previous || next) && (
+                <nav aria-label={t("allGuides")} className="container-bte mt-16 grid gap-6 sm:grid-cols-2">
+                    <div>{previous && <NeighbourLink guide={previous} direction="previous" label={t("previousGuide")} />}</div>
+                    <div>{next && <NeighbourLink guide={next} direction="next" label={t("nextGuide")} />}</div>
+                </nav>
+            )}
+        </Page>
     );
 }
-

@@ -1,63 +1,139 @@
 {
+    "Meta": {
+        "title": "BTE Germany: Building Germany in Minecraft at 1:1 scale",
+        "description": "We're rebuilding Germany in Minecraft at a scale of 1:1, block by block. Visit our Java server, learn our building techniques and become a builder.",
+        "guides": {
+            "title": "Guides: Join the server and start building",
+            "description": "Step-by-step guides for BTE Germany: visit the Minecraft server, build your first plots, install the modpack, measure coordinates and heights."
+        },
+        "history": {
+            "title": "Our history since 2020",
+            "description": "How BTE Germany started in March 2020 and grew into a registered association: build events, TV reports, the BTE Games and more milestones."
+        },
+        "team": {
+            "title": "Our team",
+            "description": "Meet the volunteers behind BTE Germany: managers, moderators, developers, support, plot reviewers and the social media team."
+        },
+        "contact": {
+            "title": "Contact",
+            "description": "Get in touch with BTE Germany: general questions, moderation and unban requests, technical contact, press and social media."
+        },
+        "imageAlt": "{place}, rebuilt in Minecraft at a scale of 1:1",
+        "communityAlt": "A big group of BTE Germany builders posing in a rebuilt German street in Minecraft"
+    },
     "Common": {
-        "backToTop": "Back to top"
+        "backToTop": "Back to top",
+        "skipToContent": "Skip to content",
+        "copy": "Copy",
+        "copied": "Copied",
+        "opensInNewTab": "opens in a new tab",
+        "serverAddress": "Server address",
+        "copiedToast": "Paste it in Minecraft under Multiplayer → Add Server."
     },
     "Navbar": {
         "language": "Language",
-        "join": "Guides",
+        "guides": "Guides",
         "map": "Map",
         "history": "History",
-        "about": "About us",
+        "about": "About",
         "contact": "Contact",
         "association": "Association",
         "shop": "Shop",
-        "team": "Our team"
-    },
-    "Team": {
-        "title": "Our team",
-        "subText": "The people behind BTE Germany",
-        "categories": {
-            "manager": "Manager",
-            "moderator": "Moderator",
-            "dev": "Dev",
-            "support": "Support",
-            "plot": "Plot",
-            "socialMedia": "Social Media"
-        }
+        "team": "Team",
+        "account": "Account",
+        "play": "Play now",
+        "menu": "Menu",
+        "close": "Close",
+        "home": "Home"
     },
     "Home": {
         "hero": {
-            "title": "We're building Germany in Minecraft.",
-            "moreInfo": "More Info"
+            "eyebrow": "BuildTheEarth Germany · since 2020",
+            "title": "We're building <mark>Germany</mark> in Minecraft.",
+            "lead": "Every street, every roof, every bench, at a scale of 1:1. Built by players and open to everyone.",
+            "becomeBuilder": "Become a builder",
+            "edition": "Java Edition · 1.20 or newer",
+            "stamp": "Scale",
+            "scroll": "Scroll"
+        },
+        "ticker": {
+            "label": "Under construction right now"
         },
         "stats": {
-            "worldSize": "Total World Size",
-            "builders": "Builders",
-            "totalArea": "Finished Area"
+            "eyebrow": "In numbers",
+            "title": "One country. Lots of hands.",
+            "builders": "Builders on the team",
+            "places": "Places under construction",
+            "years": "Years of building",
+            "worldSize": "GB of world data",
+            "discord": "People on our Discord",
+            "live": "Live"
         },
         "about": {
-            "heading": "About Us",
-            "title": "We are BTE Germany.",
-            "paragraph": "BTE Germany is a community-driven Minecraft project dedicated to recreating the entirety of Germany in meticulous detail. Our mission is to build an accurate and immersive representation of Germany's cities, landscapes, and landmarks within the Minecraft universe.",
-            "joinUs": "Join Our Mission"
-        },
-        "community": {
-            "heading": "Our Community",
-            "title": "A passionate community of builders.",
-            "paragraph": "At BTE Germany, our strength lies in our vibrant and dedicated community of Minecraft enthusiasts. Together, we collaborate to bring the vision of Germany to life, sharing ideas, skills, and creativity to ensure every detail is captured with precision.",
-            "joinDiscord": "Join our Discord"
+            "eyebrow": "The idea",
+            "title": "1:1 means 1:1.",
+            "paragraph": "In Minecraft one block is one cubic metre. That's how we build: real coordinates from the map, real heights from elevation data, real façades from photos. If a house is 12 metres tall, it gets 12 blocks.",
+            "facts": {
+                "scale": {
+                    "title": "1 block = 1 m³",
+                    "text": "The game world is as big as the real one. Germany alone covers about 357,000 km² of it."
+                },
+                "coords": {
+                    "title": "Real coordinates",
+                    "text": "With /tpll you teleport to any coordinate from Google Maps. Every building sits exactly where it stands."
+                },
+                "terrain": {
+                    "title": "Real terrain",
+                    "text": "Hills, rivers and valleys are generated from elevation data. We build on the real ground."
+                }
+            }
         },
         "map": {
+            "eyebrow": "Where we build",
+            "title": "{count} places and counting.",
+            "paragraph": "Every gold block has at least one place under construction, red blocks have three or more. Point at a block to see where it is.",
+            "liveMap": "Open the live map",
+            "legendBuilt": "1–2 places",
+            "legendHot": "3+ places",
+            "legendLand": "Not started yet",
+            "tooltip": "{count, plural, one {# place} other {# places}}",
             "buildingIn": "We're building in"
         },
+        "join": {
+            "eyebrow": "Join in",
+            "title": "From visitor to builder in three steps.",
+            "cta": "Open guide",
+            "steps": {
+                "visit": {
+                    "title": "Visit the server",
+                    "text": "Join with Minecraft Java Edition and look around. No application needed."
+                },
+                "plot": {
+                    "title": "Build two plots",
+                    "text": "Practise on ready-made plots in the plot system. Our plot team reviews them and gives you feedback."
+                },
+                "apply": {
+                    "title": "Become a builder",
+                    "text": "Apply with your two accepted plots and start building in your own town."
+                }
+            }
+        },
+        "community": {
+            "eyebrow": "Community",
+            "title": "Nobody builds a country alone.",
+            "paragraph": "The whole project is organised on our Discord. Ask questions, share screenshots, find people who build in your town, or just hang out in voice chat.",
+            "joinDiscord": "Join our Discord",
+            "youtube": "Watch on YouTube"
+        },
         "cta": {
-            "title": "Become a part of something big.",
-            "paragraph": "Join BTE Germany today and contribute to the largest Minecraft project in Germany. Whether you're an experienced builder or just starting out, there's a place for you in our community. Help us shape the future of BTE Germany and leave your mark on this incredible journey.",
-            "joinNow": "Join Now"
+            "title": "Your town is waiting.",
+            "paragraph": "Somewhere on the map there's a street nobody has built yet. Maybe it's yours.",
+            "joinNow": "Start with the guides"
         }
     },
     "History": {
         "hero": {
+            "eyebrow": "Since March 2020",
             "title": "Our History",
             "subText": "Did you know: Our mission to recreate the entire earth 1:1 within Minecraft already started way back in 2020. Let's take a quick look back at some of the most important milestones that shaped the project into what it has become today."
         },
@@ -119,7 +195,8 @@
     },
     "Guides": {
         "hero": {
-            "title": "Guides",
+            "eyebrow": "Guides",
+            "title": "Everything you need to start building.",
             "subText": "Here you'll find all the important information you need to become part of our community and help rebuild Germany in Minecraft."
         },
         "join": {
@@ -132,17 +209,55 @@
             "label": "Progress",
             "next": "Next",
             "previous": "Previous"
+        },
+        "readTime": "{min} min read",
+        "steps": "{count, plural, one {# step} other {# steps}}",
+        "step": "Step {n}",
+        "onThisPage": "On this page",
+        "allGuides": "All guides",
+        "nextGuide": "Next guide",
+        "previousGuide": "Previous guide",
+        "notFound": {
+            "title": "Guide not found",
+            "text": "This guide doesn't exist. Pick one from the overview instead.",
+            "back": "Back to the guides"
+        }
+    },
+    "Team": {
+        "eyebrow": "Team",
+        "title": "The people behind BTE Germany.",
+        "subText": "Everyone here does this in their free time: moderating, reviewing plots, writing code, answering questions and filming videos.",
+        "members": "{count, plural, one {# person} other {# people}}",
+        "joinTitle": "Want to help?",
+        "joinText": "We're always looking for people who want to help behind the scenes.",
+        "joinCta": "Join our team",
+        "categories": {
+            "manager": "Manager",
+            "moderator": "Moderator",
+            "dev": "Dev",
+            "support": "Support",
+            "plot": "Plot",
+            "socialMedia": "Social Media"
         }
     },
     "Contact": {
-        "title": "Contact",
-        "subText": "Here you'll find all the points of contact for the various issues you may have with our team",
+        "eyebrow": "Contact",
+        "title": "Talk to us.",
+        "subText": "Pick the right inbox and you'll get an answer faster. For quick questions, our Discord is usually the quickest way.",
         "info": "General Inquiries and Support",
         "moderation": "Moderation and Unban Requests",
         "general": "General and Technical Contact",
-        "social": "Social Media and PR Contact"
+        "social": "Social Media and PR Contact",
+        "infoText": "Questions about the project, the server or the association.",
+        "moderationText": "Reports, bans and unban requests.",
+        "discordTitle": "Fastest answer: Discord",
+        "discordText": "Open a ticket in our support channel. Someone from the team is usually around.",
+        "discordCta": "Open Discord",
+        "copyEmail": "Copy email address",
+        "write": "Write an email"
     },
     "Footer": {
+        "tagline": "Germany in Minecraft. 1:1, block by block.",
         "notAffiliated": "BTE Germany is not affiliated with or endorsed by Mojang AB or Microsoft Corporation.",
         "legalNotice": "Legal Notice",
         "privacyPolicy": "Privacy Policy",
@@ -151,9 +266,10 @@
         "rules": "Rules",
         "associationDesc": "BuildTheEarth Germany e.V. - Recreating the Earth on a 1:1 scale in Minecraft.",
         "header": {
-            "socials": "Socials",
-            "join":  "Join us",
-            "external": "More from BTE"
+            "socials": "Social",
+            "play": "Play",
+            "about": "About",
+            "more": "More"
         },
         "guides": {
             "visit": "Visit the Server",
@@ -163,12 +279,19 @@
         "external": {
             "association": "Our Association",
             "international": "BuildTheEarth international",
-            "map": "Global Progress Map"
+            "map": "Global Progress Map",
+            "liveMap": "Live map"
         }
     },
     "CookieBanner": {
         "title": "We're using cookies.",
         "message": "BTE Germany uses only necessary cookies to ensure the functionality of the website. We do not use tracking or marketing cookies.",
         "accept": "Got it"
+    },
+    "NotFound": {
+        "eyebrow": "Error 404",
+        "title": "This chunk hasn't loaded yet.",
+        "text": "The page you're looking for doesn't exist or has moved. Our team is already looking for the missing blocks.",
+        "home": "Back to the start"
     }
 }
